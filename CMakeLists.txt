@@ -37,6 +37,8 @@ target_sources(
   ${CMAKE_PROJECT_NAME}
   PRIVATE
     src/plugin-main.cpp
+    src/backdrop-probe.cpp
+    src/backdrop-probe.hpp
     src/clock-source.cpp
     src/clock-source.hpp
     src/compositor.cpp
