@@ -12,7 +12,7 @@
 			"generator": "Ninja",
 			"binaryDir": "${sourceDir}/build_index",
 			"cacheVariables": {
-				"CMAKE_OSX_COMPILE_COMMANDS": true,
+				"CMAKE_EXPORT_COMPILE_COMMANDS": true,
 				"CMAKE_OSX_ARCHITECTURES": "arm64",
 				"XCODE": true,
 				"XCODE_VERSION": "26.6"
