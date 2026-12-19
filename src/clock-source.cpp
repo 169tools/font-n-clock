@@ -26,6 +26,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 #include "clock-format.hpp"
 #include "font-dialog.hpp"
+#include "obs.hpp"
 #include "text-renderer.hpp"
 
 #include <algorithm>
@@ -344,12 +345,11 @@ std::string font_display_text(const std::string &font_face, const std::string &f
 bool clock_source_select_font(obs_properties_t *, obs_property_t *, void *data)
 {
 	auto *context = static_cast<clock_source *>(data);
-	obs_data_t *settings = obs_source_get_settings(context->source);
+	OBSDataAutoRelease settings = obs_source_get_settings(context->source);
 
 	std::string font_face = obs_data_get_string(settings, settings::font_face_name);
 	std::string font_style = obs_data_get_string(settings, settings::font_style_name);
 	if (!select_font(font_face, font_style, context->style.format, context->style.twelve_hour)) {
-		obs_data_release(settings);
 		return false;
 	}
 
@@ -363,7 +363,6 @@ bool clock_source_select_font(obs_properties_t *, obs_property_t *, void *data)
 	obs_data_set_int(settings, settings::tracking_percent_name, 0);
 	obs_data_set_int(settings, settings::colon_offset_percent_name, colon_offset_percent);
 	obs_source_update(context->source, settings);
-	obs_data_release(settings);
 
 	return true;
 }

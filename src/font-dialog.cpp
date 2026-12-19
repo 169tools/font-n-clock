@@ -115,14 +115,9 @@ bool select_font(std::string &face, std::string &style, const date_format format
 	layout->addWidget(families, 1);
 
 	QObject::connect(search, &QLineEdit::textChanged, families, [families](const QString &query) {
-		QListWidgetItem *first_visible = nullptr;
 		for (int i = 0; i < families->count(); ++i) {
 			QListWidgetItem *item = families->item(i);
 			item->setHidden(!item->text().contains(query, Qt::CaseInsensitive));
-		}
-		QListWidgetItem *current = families->currentItem();
-		if ((!current || current->isHidden()) && first_visible) {
-			families->setCurrentItem(first_visible);
 		}
 	});
 
